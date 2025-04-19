@@ -1,0 +1,11 @@
+<h1>Edit Task</h1>
+
+<%= form_with model: @task, url: user_category_task_path(current_user, @category, @task), method: :patch do |f| %>
+  <p>Title: <%= f.text_field :title %></p>
+  <p>Details: <%= f.text_area :details %></p>
+  <p>Due Date: <%= f.date_field :due_date %></p>
+  <p>Category:
+    <%= f.collection_select :category_id, @categories, :id, :name %>
+  </p>
+  <p><%= f.submit "Update Task" %></p>
+<% end %>

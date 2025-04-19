@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: Sample Task
+  details: This is a sample task
+  due_date: <%= Date.today %>
+  user: one
+  category: one
+
+two:
+  title: Another Task
+  details: This task is also important
+  due_date: <%= Date.today + 1 %>
+  user: one
+  category: two

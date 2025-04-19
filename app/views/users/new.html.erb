@@ -1,0 +1,21 @@
+<h1>Sign Up</h1>
+
+<% if @user.errors.any? %>
+  <div style="color: red;">
+    <h2><%= pluralize(@user.errors.count, "error") %> prohibited this account from being saved:</h2>
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user, url: users_path do |f| %>
+  <p>Email: <%= f.email_field :email %></p>
+  <p>Password: <%= f.password_field :password %></p>
+  <p>Confirm Password: <%= f.password_field :password_confirmation %></p>
+  <p><%= f.submit "Sign Up" %></p>
+<% end %>
+
+<p>Already have an account? <%= link_to "Login", login_path %></p>

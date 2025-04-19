@@ -1,0 +1,36 @@
+<h1><%= @category.name %></h1>
+
+<div class="flex items-center space-x-4 mb-4">
+  <%= form_with(model: [@user, @category], url: edit_user_category_path(current_user, @category), method: :get, local: true) do |f| %>
+    <%= f.submit "Edit Category", class: 'inline-block px-6 py-2 border rounded-md text-blue-500 hover:text-blue-700 border-blue-500 hover:border-blue-700' %>
+  <% end %> 
+  <br> 
+<%= form_with(url: user_category_path(current_user, @category), method: :delete, data: { confirm: 'Are you sure you want to delete this category?' }, local: true) do |f| %>
+    <%= f.submit "Delete Category", class: 'inline-block px-6 py-2 border rounded-md text-red-500 hover:text-red-700 border-red-500 hover:border-red-700' %>
+  <% end %>
+</div>
+<br> 
+<%= link_to "Back to All Categories", user_categories_path(current_user), class: 'text-blue-500 hover:text-blue-700' %>
+
+<h2>Today's Tasks</h2>
+<ul>
+  <% @category.tasks.where(due_date: Date.current).each do |task| %>
+    <li>
+      <%= link_to task.title, user_category_task_path(current_user, @category, task) %>
+      (<strong>Due:</strong> <%= task.due_date.present? ? task.due_date.strftime("%B %d, %Y") : "Not set" %>)
+    </li>
+  <% end %>
+</ul>
+
+<h2>All <%= @category.name %> Tasks</h2>
+<ul>
+  <% @category.tasks.each do |task| %>
+    <li>
+      <%= link_to task.title, user_category_task_path(current_user, @category, task) %>
+      (<strong>Due:</strong> <%= task.due_date.present? ? task.due_date.strftime("%B %d, %Y") : "Not set" %>)
+    </li>
+  <% end %>
+</ul>
+
+<%= link_to "New Task", new_user_category_task_path(current_user, @category), class: 'text-blue-500 hover:text-blue-700' %> |
+<%= link_to "All Category Tasks", user_tasks_path(current_user), class: 'text-blue-500 hover:text-blue-700' %>

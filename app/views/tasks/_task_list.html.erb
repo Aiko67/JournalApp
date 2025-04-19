@@ -1,0 +1,14 @@
+<h2><%= title %></h2>
+<ul>
+  <% tasks.each do |task| %>
+    <li>
+      <%= link_to task.title, user_category_task_path(current_user, task.category, task) %>
+      <% if task.due_date.present? %>
+        (<strong>Due:</strong> <%= task.due_date.strftime("%B %d, %Y") %>)
+      <% else %>
+        (<strong>Due:</strong> <em>Not set</em>)
+      <% end %>
+      <strong>Category:</strong> <%= task.category.name %>
+    </li>
+  <% end %>
+</ul>

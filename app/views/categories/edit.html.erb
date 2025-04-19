@@ -1,0 +1,17 @@
+<h1>Edit Category</h1>
+
+<% if @category.errors.any? %>
+  <div class="errors">
+    <h3><%= pluralize(@category.errors.count, "error") %> prohibited this category from being saved:</h3>
+    <ul>
+      <% @category.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: [current_user, @category] do |f| %>
+  <p>Name: <%= f.text_field :name %></p>
+  <p><%= f.submit "Update" %></p>
+<% end %>

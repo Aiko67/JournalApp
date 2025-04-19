@@ -1,0 +1,19 @@
+<h1>New Task</h1>
+
+<% if @task.errors.any? %>
+  <div class="errors">
+    <h3><%= pluralize(@task.errors.count, "error") %> prohibited this task from being saved:</h3>
+    <ul>
+      <% @task.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with(model: @task, url: user_category_tasks_path(current_user, @category)) do |f| %>
+  <p>Title: <%= f.text_field :title %></p>
+  <p>Details: <%= f.text_area :details %></p>
+  <p>Due Date: <%= f.date_field :due_date %></p>
+  <%= f.submit "Create Task" %>
+<% end %>

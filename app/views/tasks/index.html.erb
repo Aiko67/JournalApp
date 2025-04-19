@@ -1,0 +1,17 @@
+<h1>Task Dashboard</h1>
+
+<%= render partial: 'task_list', locals: { 
+  title: "Today's Tasks", 
+  tasks: @tasks_today, 
+  current_user: current_user 
+} %>
+
+<%= render partial: 'task_list', locals: { 
+  title: "All Tasks", 
+  tasks: @tasks_all, 
+  current_user: current_user 
+} %>
+
+<div class="mt-4">
+  <%= link_to "Back to Categories", user_categories_path(current_user), class: "text-blue-500 hover:text-blue-700" %>
+</div>

@@ -1,0 +1,24 @@
+<h1><%= @task.title %></h1>
+
+<p><strong>Details:</strong> <%= @task.details %></p>
+<p><strong>Due Date:</strong> <%= @task.due_date %></p>
+<p><strong>Category:</strong> <%= @task.category.name %></p>
+
+<% if @task.due_date.present? && @task.due_date < Date.today %>
+  <p><strong>Note:</strong> This task is past due!</p>
+<% end %>
+
+
+<div class="flex items-center space-x-4">
+  <%= form_with(model: [@user, @category, @task], url: edit_user_category_task_path(current_user, @task.category, @task), method: :get, local: true) do |f| %>
+    <%= f.submit "Edit", class: 'inline-block px-6 py-2 border rounded-md text-blue-500 hover:text-blue-700 border-blue-500 hover:border-blue-700' %>
+  <% end %>
+<br>
+  <%= form_with(url: user_category_task_path(current_user, @task.category, @task), method: :delete, data: { confirm: 'Are you sure you want to delete this task?' }, local: true) do |f| %>
+    <%= f.submit "Delete", class: 'inline-block px-6 py-2 border rounded-md text-red-500 hover:text-red-700 border-red-500 hover:border-red-700' %>
+  <% end %>
+</div>
+
+<br>
+
+<%= link_to "Back to Category", user_category_path(current_user, @task.category), class: "text-blue-500 hover:text-blue-700 mt-4 inline-block" %>
